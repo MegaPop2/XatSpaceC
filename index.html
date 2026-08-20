@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xatspace - Maresia</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    /* Reset total */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fundo Escuro Espacial */
+    body {
+      background: #000000 url('https://xatimg.com/image/dcaSn0MAKrc6.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Container Principal */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+      padding: 20px;
+    }
+
+    /* Avatar e Coração */
+    .avatar-container {
+      position: relative;
+      margin-bottom: 22px;
+      display: inline-block;
+    }
+
+    .avatar-img {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+    }
+
+    .avatar-container:hover .avatar-img {
+      transform: scale(1.03);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Estilo do coração como link */
+    .heart-badge {
+      position: absolute;
+      bottom: 5px;
+      right: -5px;
+      background: rgba(18, 20, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .heart-badge:hover {
+      transform: scale(1.15);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Tooltip Gaby */
+    .heart-badge::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%) translateY(5px);
+      background: rgba(0, 0, 0, 0.9);
+      color: #fcfcfc;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .heart-badge:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Textos do Perfil */
+    .profile-name {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.8px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-id {
+      font-size: 14px;
+      color: #8f96a3;
+      margin: 6px 0 26px 0;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* Botão Login */
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(18, 20, 26, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 10px 32px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-action:hover {
+      background: rgba(30, 34, 45, 0.9);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .warning-icon {
+      color: #facc15;
+      font-size: 13px;
+    }
+
+    .footer-subtext {
+      font-size: 12px;
+      color: #636b79;
+      margin-top: 16px;
+      font-weight: 400;
+      letter-spacing: 0.1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+    <div class="avatar-container">
+      <img src="https://xatimg.com/image/rmo2MyWXBg4J.png" alt="Avatar" class="avatar-img">
+      <!-- Coração com link para o xatspace da Gaby -->
+      <a href="https://xat.me/GabyMaravilha" target="_blank" class="heart-badge" data-tooltip="Casado com Gaby ">❤️</a>
+    </div>
+
+    <h1 class="profile-name">Maresia</h1>
+    <div class="profile-id">(584320464)</div>
+
+    <a href="https://xat.com/editme" class="btn-action">
+      <span class="warning-icon">🔑</span> Login
+    </a>
+
+    <div class="footer-subtext">Clique para fazer login</div>
+  </div>
+
+</body>
+</html>
